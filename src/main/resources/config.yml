@@ -1,0 +1,60 @@
+recording:
+  # how much of the fight before the death is kept
+  seconds: 10
+  # keeps going for a moment, so the last hit doesn't cut off
+  seconds_after_death: 1.5
+  # a player is recorded until this long after their last hit
+  combat_seconds: 12
+  # also record fights against mobs, not only against players
+  mobs: true
+  # nothing is recorded in these worlds
+  disabled_worlds: []
+  # the oldest replays are forgotten first, all of them on a restart
+  deaths_per_player: 3
+  deaths_total: 100
+
+model:
+  # blocks around the fight, 4 to 16
+  radius: 9
+  # size of a block in the model, 0.0625 to 0.5
+  scale: 0.25
+  # same for tables, those are seen from further away
+  table_scale: 0.25
+  # neighbouring blocks of the same type are merged until the terrain fits in this many entities
+  max_blocks: 500
+  max_figures: 8
+  # the ring around the model and the line on top of it
+  base: POLISHED_BLACKSTONE
+  trim: GOLD_BLOCK
+
+replay:
+  # play the replay as soon as the player respawns, turn it off to only use /killcam
+  on_respawn: true
+  slow_final_blow: true
+  # a finished or paused replay closes after this many seconds, one placed with /killcam show keeps repeating
+  close_after: 20
+  # private replays also close when the player walks this far away
+  leave_distance: 16
+  # how many can run at the same time, tables included
+  max_running: 20
+
+# MiniMessage, leave a message empty to turn it off
+messages:
+  title: "<white><victim></white> <gray>was killed by</gray> <red><killer>"
+  title_alone: "<white><victim></white> <gray>died"
+  hint: "<gray>Replay of your death. Walk away or press <red>✖</red> to close it."
+  no_deaths: "<red>There is no replay to show."
+  no_such_death: "<red>There is no replay with that number."
+  list_header: "<gray>Your last deaths, click one to watch it:"
+  list_entry: "<click:run_command:'/killcam watch <number>'><gray><number>.</gray> <white><killer></white> <dark_gray><ago> ago"
+  vanished: "<red>That player was or may have been vanished, so this replay can't be placed."
+  too_many: "<red>Too many replays are running right now. Try again in a moment."
+  no_block: "<red>Look at the block the replay should stand on."
+  placed: "<green>Everybody nearby can watch it now. <gray>/killcam stop takes it away."
+  stopped: "<green>Stopped."
+  nothing_to_stop: "<red>No replay of yours is running."
+  table_added: "<green>This block now shows the latest death."
+  table_removed: "<green>The table is gone."
+  no_table: "<red>There is no table close to you."
+  reloaded: "<green>Config reloaded."
+  players_only: "<red>Only players can do that."

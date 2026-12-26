@@ -1,0 +1,22 @@
+name: Killcam
+version: '${version}'
+main: net.mx1d.killcam.Killcam
+api-version: '26.3'
+author: MX1D
+description: Replays your death on a miniature model of the terrain
+permissions:
+  killcam.watch:
+    description: Watch replays of your own deaths
+    default: true
+  killcam.show:
+    description: Place a replay of your own death in the world for everybody
+    default: op
+  killcam.others:
+    description: Place replays of other players and use the controls of every placed replay. Give it to all staff who can see vanished players
+    default: op
+  killcam.table:
+    description: Add and remove tables that keep playing the latest death
+    default: op
+  killcam.reload:
+    description: Reload the config
+    default: op
